@@ -43,3 +43,4 @@ Rationale:
 
 Exceptions:
 
+https://www.paloaltonetworks.com/blog/prisma-cloud/github-actions-worm-dependencies/
