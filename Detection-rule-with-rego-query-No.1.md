@@ -23,7 +23,7 @@ jobs:
 ```
 
 ### Correct code:
-```
+```yaml
 on: push
 jobs:
   test:
@@ -45,7 +45,7 @@ jobs:
 ```
 
 ### Analysis:
-```
+```bash
 [
   {
     "message": "Password found in container section, do not paste password direct hardcode",
