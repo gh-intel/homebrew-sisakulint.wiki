@@ -1,6 +1,6 @@
-### Rules to point out when environment variables are embedded inside the shell of `jobs.<job_id>.steps.run`
+## Rules to point out when environment variables are embedded inside the shell of `jobs.<job_id>.steps.run`
 
-Problematic code:
+### Problematic code:
 ```yaml
 name: Auto Label Issue
 on:
@@ -21,7 +21,7 @@ jobs:
           fi
 ```
 
-Correct code:
+### Correct code:
 ```yaml
 
 ```
@@ -33,7 +33,7 @@ Analysis:
 ]
 ```
 
-Rationale:
+### Rationale:
 `run` スクリプトで `${{ ... }}` を直接使用している場合に警告を発するためのものです。以下のような状況を検出し、警告を出力します
 
 1. スクリプト内で `${{ ... }}` が直接使用されている。
@@ -41,6 +41,6 @@ Rationale:
 
 スクリプト内で直接 `${{ ... }}` を使用するのではなく、`env` を使用して変数を設定することを推奨しています。`${{ ... }}` を直接使用すると、COMMENT_BODYが適切にサニタイズまたは検証されていない場合、攻撃者はコメントにコマンドを挿入し、ワークフローが実行されるときに実行することで環境変数をアウトバウンドに持ち出すことができる可能性や重要な情報を削除することができる可能性などがあります。例えば、`"bug; rm -rf /"`というコメントが`rm -rf /`の実行につながる可能性があります。
 
-Exceptions:
+### Exceptions:
 
 https://www.paloaltonetworks.com/blog/prisma-cloud/github-actions-worm-dependencies/
