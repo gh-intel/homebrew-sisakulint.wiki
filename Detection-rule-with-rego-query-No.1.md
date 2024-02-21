@@ -56,5 +56,6 @@ jobs:
 ```
 
 ### Rationale:
+このルールは単純でpasswordエリアにpasswordがダイレクトハードコードしている場合に指摘するルールです。
 
 ### Exceptions:
